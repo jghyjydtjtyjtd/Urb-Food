@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanFood Hagondange</title>
+    <!-- AOS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        /* ---------- GLOBAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a, button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(255, 107, 53, 0.3);
+        }
+        
+        header a {
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 600;
+        }
+        
+        header a:hover, header a[aria-current="page"] {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+        }
+        
+        .tab-underline {
+            position: absolute;
+            bottom: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            border-radius: 4px;
+            transition: left 0.3s, width 0.3s;
+            z-index: 1;
+        }
+
+        /* ---------- SECTIONS ---------- */
+        section {
+            padding: 0 20px 60px 20px;
+            display: none !important;
+            animation: fadeSwap 0.5s ease;
+        }
+        
+        section.active {
+            display: block !important;
+        }
+        
+        @keyframes fadeSwap {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- ACCUEIL ---------- */
+        .hero-large {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200') center/cover no-repeat;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+        }
+        
+        .hero-large h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.8);
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInDown 1s ease, pulse 2s ease-in-out infinite;
+        }
+        
+        .hero-large p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            animation: slideInUp 1s ease 0.3s backwards;
+        }
+        
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 107, 53, 0.6);
+            }
+        }
+        
+        .accueil-text {
+            text-align: center;
+            font-size: 2rem;
+            margin: 40px 0;
+            color: #fff;
+            animation: slideInLeft 1s ease 0.5s backwards;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+            border-color: rgba(255, 107, 53, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .info-card h3 {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+        
+        .info-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* ---------- MENU ---------- */
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInDown 0.8s ease;
+        }
+        
+        .category-nav {
+            text-align: center;
+            margin: 30px 0 50px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .category-nav a {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .category-nav a:hover {
+            transform: translateY(-3px) scale(1.05) rotate(-2deg);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.5);
+            animation: glow 1.5s ease-in-out infinite;
+        }
+        
+        .menu-category {
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 107, 53, 0.1);
+            scroll-margin-top: 100px;
+            border: 1px solid rgba(255, 107, 53, 0.1);
+        }
+        
+        .menu-category h3 {
+            font-size: 2.2rem;
+            color: #ff6b35;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 3px solid #ff6b35;
+            padding-bottom: 15px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            transform: translateX(-50px);
+            opacity: 0;
+            transition: all 0.6s ease;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+        
+        .menu-item.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-8px) scale(1.05) rotate(-1deg);
+            box-shadow: 0 15px 45px rgba(255, 107, 53, 0.4);
+            border-color: rgba(255, 107, 53, 0.8);
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .menu-item h4 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover h4 {
+            transform: scale(1.1);
+            color: #ff6b35;
+        }
+        
+        .menu-item p {
+            color: #ccc;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        
+        .price {
+            margin-top: 10px;
+            font-size: 1.3rem;
+            color: #ff6b35;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover .price {
+            transform: scale(1.2);
+            color: #f7931e;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        /* ---------- CONTACT ---------- */
+        #contact {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+        
+        .contact-container {
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .contact-text {
+            font-size: 1.6rem;
+            margin: 0 auto 40px auto;
+            color: #fff;
+            line-height: 1.8;
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+        
+        .contact-info p {
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: #fff;
+            padding: 18px 45px;
+            margin: 15px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-5px) scale(1.08) rotate(2deg);
+            box-shadow: 0 15px 45px rgba(255, 107, 53, 0.7);
+            animation: glow 1.5s ease-in-out infinite;
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media(max-width: 768px) {
+            .hero-large h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-large p {
+                font-size: 1.2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                gap: 20px;
+                padding: 15px;
+            }
+            
+            header a {
+                font-size: 1rem;
+                padding: 8px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" data-target="accueil" aria-current="page">Accueil</a>
+        <a href="#" data-target="menu">Menu</a>
+        <a href="#" data-target="contact">Contact</a>
+        <div class="tab-underline" id="tabLine"></div>
+    </header>
+
+    <!-- ---------- ACCUEIL ---------- -->
+    <section id="accueil" class="active">
+        <div class="hero-large">
+            <h1>UrbanFood</h1>
+            <p>Votre restaurant à Hagondange - Burgers, Tacos & Livraison Nocturne</p>
+        </div>
+        
+        <div class="accueil-text">Découvrez nos spécialités</div>
+        
+        <div class="info-cards">
+            <div class="info-card" data-aos="fade-up">
+                <h3>🍔 Burgers Premium</h3>
+                <p>Des burgers gourmands préparés avec des ingrédients frais et de qualité</p>
+            </div>
+            <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+                <h3>🌮 Tacos Généreux</h3>
+                <p>Nos tacos XXL garnis selon vos envies avec nos sauces maison</p>
+            </div>
+            <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+                <h3>🌙 Livraison Nocturne</h3>
+                <p>Service de livraison jusqu'à 4h du matin via Urban Night Food</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- MENU ---------- -->
+    <section id="menu">
+        <h2>Notre Menu</h2>
+        <div class="category-nav">
+            <a href="#burgers">Burgers</a>
+            <a href="#tacos">Tacos</a>
+            <a href="#kebabs">Kebabs</a>
+            <a href="#desserts">Desserts & Boissons</a>
+        </div>
+
+        <!-- Burgers -->
+        <div class="menu-category" id="burgers" data-aos="fade-right">
+            <h3>Burgers</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h4>Classic Burger</h4>
+                    <p>Steak haché, salade, tomate, oignons</p>
+                    <div class="price">7.50€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Cheese Burger</h4>
+                    <p>Steak haché, cheddar, salade, tomate</p>
+                    <div class="price">8.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Bacon Burger</h4>
+                    <p>Steak haché, bacon, fromage, sauce BBQ</p>
+                    <div class="price">9.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Urban Burger</h4>
+                    <p>Double steak, double fromage, bacon, oignons frits</p>
+                    <div class="price">11.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Chicken Burger</h4>
+                    <p>Poulet croustillant, salade, sauce mayo</p>
+                    <div class="price">8.50€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Veggie Burger</h4>
+                    <p>Steak végétarien, légumes grillés</p>
+                    <div class="price">8.00€</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tacos -->
+        <div class="menu-category" id="tacos" data-aos="fade-left">
+            <h3>Tacos</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h4>Tacos Simple (1 Viande)</h4>
+                    <p>Choix de viande, frites, fromage, sauce</p>
+                    <div class="price">7.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Tacos Double (2 Viandes)</h4>
+                    <p>2 viandes au choix, frites, fromage, sauce</p>
+                    <div class="price">8.50€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Tacos Triple (3 Viandes)</h4>
+                    <p>3 viandes au choix, frites, fromage, sauce</p>
+                    <div class="price">10.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Tacos XXL</h4>
+                    <p>Version géante avec 3 viandes</p>
+                    <div class="price">12.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Tacos Végétarien</h4>
+                    <p>Légumes grillés, frites, fromage</p>
+                    <div class="price">7.50€</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kebabs -->
+        <div class="menu-category" id="kebabs" data-aos="fade-right">
+            <h3>Kebabs & Spécialités</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h4>Kebab Classique</h4>
+                    <p>Pain, viande, crudités, sauce</p>
+                    <div class="price">6.50€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Assiette Kebab</h4>
+                    <p>Viande, frites, salade, sauce</p>
+                    <div class="price">10.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Durum</h4>
+                    <p>Galette, viande, crudités, sauce</p>
+                    <div class="price">7.50€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Nuggets (8 pièces)</h4>
+                    <p>Avec frites et sauce</p>
+                    <div class="price">8.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Frites Maison</h4>
+                    <p>Portion généreuse</p>
+                    <div class="price">3.50€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Frites Fromage</h4>
+                    <p>Frites avec sauce fromagère</p>
+                    <div class="price">5.00€</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Desserts & Boissons -->
+        <div class="menu-category" id="desserts" data-aos="fade-left">
+            <h3>Desserts & Boissons</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h4>Tiramisu</h4>
+                    <div class="price">4.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Brownie</h4>
+                    <div class="price">3.50€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Moelleux au Chocolat</h4>
+                    <div class="price">4.50€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Soda 33cl</h4>
+                    <div class="price">2.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Soda 50cl</h4>
+                    <div class="price">3.00€</div>
+                </div>
+                <div class="menu-item">
+                    <h4>Eau Minérale</h4>
+                    <div class="price">1.50€</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- CONTACT ---------- -->
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-text">📍 Retrouvez-nous à Hagondange</div>
+            
+            <div class="contact-info" data-aos="fade-up">
+                <p><strong>📍 Adresse:</strong> 26 rue d'Amnéville, 57300 Hagondange</p>
+                <p><strong>📞 Téléphone:</strong> 07 66 67 36 81</p>
+                <p><strong>🕐 Horaires de livraison:</strong></p>
+                <p>Lundi - Dimanche : 21h00 - 4h00 du matin</p>
+                <p><strong>🚗 Livraison:</strong> Disponible sur Uber Eats et Urban Night Food</p>
+                <p><strong>📍 Zone de livraison:</strong> Hagondange, Thionville et alentours</p>
+            </div>
+            
+            <a href="tel:+33766673681" class="contact-btn">📞 07 66 67 36 81</a>
+            <br>
+            <a href="https://www.ubereats.com/fr/store/urban-food/C0AEVPFSVfC2SnuGP68DKA" target="_blank" class="contact-btn">🛵 Commander sur Uber Eats</a>
+            <br>
+            <a href="https://www.google.com/maps/place/26+Rue+d'Amnéville,+57300+Hagondange" target="_blank" class="contact-btn">🗺️ Voir sur Google Maps</a>
+        </div>
+    </section>
+
+    <!-- ---------- SCRIPT ---------- -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: false,
+            duration: 1000
+        });
+
+        const tabs = document.querySelectorAll('header a');
+        const sections = document.querySelectorAll('section');
+        const underline = document.getElementById('tabLine');
+
+        function showTab(id) {
+            sections.forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            tabs.forEach(t => t.removeAttribute('aria-current'));
+            const activeTab = [...tabs].find(t => t.dataset.target === id);
+            activeTab.setAttribute('aria-current', 'page');
+            const rect = activeTab.getBoundingClientRect();
+            const headerRect = activeTab.parentElement.getBoundingClientRect();
+            underline.style.width = rect.width + 'px';
+            underline.style.left = (rect.left - headerRect.left) + 'px';
+        }
+
+        tabs.forEach(tab => tab.addEventListener('click', e => {
+            e.preventDefault();
+            showTab(tab.dataset.target);
+        }));
+
+        showTab('accueil');
+
+        const menuItems = document.querySelectorAll('.menu-item');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                } else {
+                    entry.target.classList.remove('show');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        menuItems.forEach(item => observer.observe(item));
+    </script>
+</body>
+</html>
